@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare growth speed, DLI, humidity, temperature, watering cues and potting media for 22 common houseplants.">
+  <title>Houseplant Growth Conditions Reference</title>
+  <style>
+    :root {
+      --ink: #183126;
+      --muted: #5c6f64;
+      --paper: #fbfdf9;
+      --panel: #ffffff;
+      --line: #dce7df;
+      --leaf: #246b45;
+      --leaf-dark: #17482f;
+      --mint: #e9f5ec;
+      --gold: #e7b75a;
+      --shadow: 0 12px 36px rgba(26, 61, 42, .09);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(126, 187, 142, .19), transparent 28rem),
+        var(--paper);
+      font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--leaf-dark); }
+    button, input, select { font: inherit; }
+    button, select { cursor: pointer; }
+    .wrap { width: min(1240px, calc(100% - 32px)); margin: 0 auto; }
+
+    header { padding: 64px 0 38px; }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--leaf-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 { max-width: 820px; margin: 0; font-size: clamp(2.2rem, 6vw, 4.7rem); line-height: .98; letter-spacing: -.055em; }
+    .lede { max-width: 760px; margin: 22px 0 0; color: var(--muted); font-size: 1.08rem; }
+
+    .quick {
+      margin: 0 0 28px;
+      padding: 22px;
+      border: 1px solid #cfe2d4;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #edf8ef, #f7fbf5);
+      box-shadow: var(--shadow);
+    }
+    .quick h2, section h2 { margin: 0 0 14px; font-size: 1.25rem; letter-spacing: -.02em; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .quick-item { padding: 12px 14px; border-left: 3px solid var(--leaf); background: rgba(255,255,255,.72); border-radius: 6px 12px 12px 6px; }
+    .quick-item strong { display: block; margin-bottom: 2px; }
+    .quick-item span { color: var(--muted); font-size: .91rem; }
+
+    section { margin: 28px 0; }
+    .panel { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 16px; }
+    .section-head h2 { margin: 0; }
+    .section-head p { max-width: 720px; margin: 4px 0 0; color: var(--muted); }
+    .result-count { white-space: nowrap; color: var(--muted); font-size: .9rem; }
+
+    .controls { display: grid; grid-template-columns: 2fr repeat(4, 1fr) auto; gap: 10px; margin: 16px 0; }
+    label { color: var(--muted); font-size: .82rem; font-weight: 700; }
+    label span { display: block; margin-bottom: 5px; }
+    input, select {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 11px;
+      border: 1px solid #cbd9cf;
+      border-radius: 10px;
+      color: var(--ink);
+      background: #fff;
+    }
+    input:focus, select:focus, button:focus-visible { outline: 3px solid rgba(36,107,69,.2); outline-offset: 1px; }
+    .btn {
+      align-self: end;
+      min-height: 42px;
+      padding: 9px 14px;
+      border: 1px solid var(--leaf);
+      border-radius: 10px;
+      color: #fff;
+      background: var(--leaf);
+      font-weight: 800;
+    }
+    .btn:hover { background: var(--leaf-dark); }
+    .btn.secondary { color: var(--leaf-dark); background: #fff; }
+
+    .table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { position: sticky; top: 0; z-index: 1; white-space: nowrap; background: #eef5ef; color: var(--leaf-dark); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
+    th button { padding: 0; border: 0; color: inherit; background: none; font: inherit; text-transform: inherit; letter-spacing: inherit; }
+    th button::after { content: " ↕"; opacity: .5; }
+    tbody tr:hover { background: #f7faf7; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .plant-name { min-width: 190px; font-weight: 800; }
+    .latin { display: block; color: var(--muted); font-size: .82rem; font-style: italic; font-weight: 400; }
+    .nowrap { white-space: nowrap; }
+    .tag { display: inline-block; padding: 3px 8px; border-radius: 999px; color: var(--leaf-dark); background: var(--mint); font-size: .78rem; font-weight: 800; }
+    .tag.fast { color: #17512c; background: #dff3e4; }
+    .tag.moderate { color: #694a08; background: #fff1cf; }
+    .tag.slow { color: #67404a; background: #f3e4e9; }
+    .compare-check { width: 18px; min-height: 18px; accent-color: var(--leaf); }
+    .empty { display: none; padding: 26px; text-align: center; color: var(--muted); }
+
+    .compare-bar { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 14px; }
+    #compareOutput { display: none; margin-top: 16px; }
+    .compare-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .compare-card { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #f9fbf8; }
+    .compare-card h3 { margin: 0 0 10px; font-size: 1rem; }
+    .compare-card dl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 0; font-size: .86rem; }
+    .compare-card dt { color: var(--muted); }
+    .compare-card dd { margin: 0; text-align: right; font-weight: 700; }
+
+    .tools { display: grid; grid-template-columns: 1fr 1.6fr; gap: 18px; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .output { margin-top: 12px; padding: 14px; border-radius: 12px; background: var(--mint); }
+    .output strong { font-size: 1.35rem; }
+    .formula { color: var(--muted); font-size: .82rem; }
+    .lookup td:first-child { min-width: 160px; font-weight: 800; }
+
+    footer { margin-top: 36px; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
+    footer p { max-width: 850px; margin: 5px 0; }
+
+    @media (max-width: 980px) {
+      .quick-grid { grid-template-columns: 1fr 1fr; }
+      .controls { grid-template-columns: 1fr 1fr 1fr; }
+      .controls label:first-child { grid-column: span 2; }
+      .tools { grid-template-columns: 1fr; }
+      .compare-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      header { padding-top: 42px; }
+      .quick-grid, .controls, .compare-grid, .calc-grid { grid-template-columns: 1fr; }
+      .controls label:first-child { grid-column: auto; }
+      .section-head, .compare-bar { align-items: flex-start; flex-direction: column; }
+      .panel, .quick { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <span class="eyebrow">Independent quick-reference tool</span>
+    <h1>Houseplant Growth Conditions Reference</h1>
+    <p class="lede">Compare realistic growth tempo and preferred indoor conditions for 22 common houseplants. Filter the matrix, sort any key column, compare up to four plants, or translate grow-light readings into Daily Light Integral (DLI).</p>
+  </header>
+
+  <main class="wrap">
+    <aside class="quick" aria-labelledby="quick-title">
+      <h2 id="quick-title">Quick reference</h2>
+      <div class="quick-grid">
+        <div class="quick-item"><strong>Light sets the ceiling</strong><span>When growth stalls, check total daily light before adding fertiliser.</span></div>
+        <div class="quick-item"><strong>18–27°C suits most tropicals</strong><span>Pair warmer rooms with higher humidity to reduce leaf moisture stress.</span></div>
+        <div class="quick-item"><strong>Species tempo matters</strong><span>“Slow” can be healthy for ZZ, snake plant, Haworthia and cast iron plant.</span></div>
+        <div class="quick-item"><strong>Winter changes the plan</strong><span>Lower DLI usually means slower growth, less water use and less feeding.</span></div>
+      </div>
+    </aside>
+
+    <section class="panel" aria-labelledby="matrix-title">
+      <div class="section-head">
+        <div>
+          <h2 id="matrix-title">Sortable plant growth matrix</h2>
+          <p>Ranges are practical indoor targets for established plants during active growth. Local climate, cultivar, plant age and measured canopy light will change results.</p>
+        </div>
+        <span class="result-count" id="resultCount" aria-live="polite">22 plants</span>
+      </div>
+
+      <div class="controls" role="search" aria-label="Filter plants">
+        <label><span>Search</span><input id="search" type="search" placeholder="Common or botanical name"></label>
+        <label><span>Growth speed</span><select id="speed"><option value="">All speeds</option><option>Fast</option><option>Moderate</option><option>Slow</option></select></label>
+        <label><span>Light group</span><select id="light"><option value="">All light groups</option><option>Low–medium</option><option>Medium</option><option>Bright</option><option>High</option></select></label>
+        <label><span>Humidity</span><select id="humidity"><option value="">Any humidity</option><option value="dry">Tolerates dry air</option><option value="normal">Normal home</option><option value="high">Prefers high</option></select></label>
+        <label><span>Difficulty</span><select id="difficulty"><option value="">Any difficulty</option><option>Easy</option><option>Moderate</option><option>Demanding</option></select></label>
+        <button class="btn secondary" id="reset" type="button">Reset</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="plantTable">
+          <thead>
+            <tr>
+              <th scope="col">Compare</th>
+              <th scope="col"><button type="button" data-sort="name">Plant</button></th>
+              <th scope="col"><button type="button" data-sort="speedRank">Speed</button></th>
+              <th scope="col"><button type="button" data-sort="weeks">Typical growth interval</button></th>
+              <th scope="col"><button type="button" data-sort="dliMin">Target DLI</button></th>
+              <th scope="col">Light group</th>
+              <th scope="col"><button type="button" data-sort="humidityMin">Humidity</button></th>
+              <th scope="col"><button type="button" data-sort="tempMin">Temperature</button></th>
+              <th scope="col">Water when…</th>
+              <th scope="col">Useful medium</th>
+              <th scope="col">Difficulty</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-name="Aloe vera" data-speed="Slow" data-speed-rank="3" data-weeks="10" data-dli-min="20" data-light="High" data-humidity="dry" data-humidity-min="30" data-temp-min="16" data-difficulty="Easy"><td><input class="compare-check" type="checkbox" aria-label="Compare Aloe vera"></td><td class="plant-name">Aloe vera<span class="latin">Aloe vera</span></td><td><span class="tag slow">Slow</span></td><td class="nowrap">8–12 weeks</td><td class="nowrap">20–30 mol/m²/day</td><td>High</td><td>30–50%</td><td class="nowrap">16–27°C</td><td>Mix is dry throughout</td><td>Gritty cactus mix</td><td>Easy</td></tr>
+            <tr data-name="African violet Saintpaulia ionantha Streptocarpus" data-speed="Moderate" data-speed-rank="2" data-weeks="6" data-dli-min="8" data-light="Medium" data-humidity="normal" data-humidity-min="40" data-temp-min="18" data-difficulty="Moderate"><td><input class="compare-check" type="checkbox" aria-label="Compare African violet"></td><td class="plant-name">African violet<span class="latin">Streptocarpus ionanthus</span></td><td><span class="tag moderate">Moderate</span></td><td class="nowrap">4–8 weeks</td><td class="nowrap">8–12 mol/m²/day</td><td>Medium</td><td>40–60%</td><td class="nowrap">18–27°C</td><td>Top 1–2 cm is dry</td><td>Fine, airy African-violet mix</td><td>Moderate</td></tr>
+            <tr data-name="Anthurium flamingo flower Anthurium andraeanum" data-speed="Moderate" data-speed-rank="2" data-weeks="8" data-dli-min="10" data-light="Bright" data-humidity="high" data-humidity-min="60" data-temp-min="18" data-difficulty="Moderate"><td><input class="compare-check" type="checkbox" aria-label="Compare Anthurium"></td><td class="plant-name">Anthurium<span class="latin">Anthurium andraeanum</span></td><td><span class="tag moderate">Moderate</span></td><td class="nowrap">6–10 weeks</td><td class="nowrap">10–18 mol/m²/day</td><td>Bright</td><td>60–80%</td><td class="nowrap">18–27°C</td><td>Top 2–3 cm is dry</td><td>Chunky aroid mix</td><td>Moderate</td></tr>
+            <tr data-name="Bird of paradise Strelitzia reginae" data-speed="Moderate" data-speed-rank="2" data-weeks="8" data-dli-min="20" data-light="High" data-humidity="normal" data-humidity-min="40" data-temp-min="18" data-difficulty="Moderate"><td><input class="compare-check" type="checkbox" aria-label="Compare Bird of paradise"></td><td class="plant-name">Bird of paradise<span class="latin">Strelitzia reginae</span></td><td><span class="tag moderate">Moderate</span></td><td class="nowrap">6–10 weeks</td><td class="nowrap">20–30 mol/m²/day</td><td>High</td><td>40–60%</td><td class="nowrap">18–29°C</td><td>Top 4–5 cm is dry</td><td>Rich, free-draining mix</td><td>Moderate</td></tr>
+            <tr data-name="Boston fern Nephrolepis exaltata" data-speed="Fast" data-speed-rank="1" data-weeks="4" data-dli-min="8" data-light="Medium" data-humidity="high" data-humidity-min="60" data-temp-min="16" data-difficulty="Demanding"><td><input class="compare-check" type="checkbox" aria-label="Compare Boston fern"></td><td class="plant-name">Boston fern<span class="latin">Nephrolepis exaltata</span></td><td><span class="tag fast">Fast</span></td><td class="nowrap">3–6 weeks</td><td class="nowrap">8–15 mol/m²/day</td><td>Medium</td><td>60–80%</td><td class="nowrap">16–24°C</td><td>Surface just begins to dry</td><td>Moisture-retentive, airy mix</td><td>Demanding</td></tr>
+            <tr data-name="Calathea prayer plant Goeppertia orbifolia" data-speed="Moderate" data-speed-rank="2" data-weeks="6" data-dli-min="8" data-light="Medium" data-humidity="high" data-humidity-min="60" data-temp-min="18" data-difficulty="Demanding"><td><input class="compare-check" type="checkbox" aria-label="Compare Calathea"></td><td class="plant-name">Calathea orbifolia<span class="latin">Goeppertia orbifolia</span></td><td><span class="tag moderate">Moderate</span></td><td class="nowrap">4–8 weeks</td><td class="nowrap">8–15 mol/m²/day</td><td>Medium</td><td>60–80%</td><td class="nowrap">18–27°C</td><td>Top 2 cm is dry</td><td>Airy, moisture-retentive mix</td><td>Demanding</td></tr>
+            <tr data-name="Cast iron plant Aspidistra elatior" data-speed="Slow" data-speed-rank="3" data-weeks="39" data-dli-min="3" data-light="Low–medium" data-humidity="normal" data-humidity-min="35" data-temp-min="10" data-difficulty="Easy"><td><input class="compare-check" type="checkbox" aria-label="Compare Cast iron plant"></td><td class="plant-name">Cast iron plant<span class="latin">Aspidistra elatior</span></td><td><span class="tag slow">Slow</span></td><td class="nowrap">26–52 weeks</td><td class="nowrap">3–8 mol/m²/day</td><td>Low–medium</td><td>35–60%</td><td class="nowrap">10–27°C</td><td>Top half is dry</td><td>Standard mix + extra perlite</td><td>Easy</td></tr>
+            <tr data-name="Dracaena corn plant Dracaena fragrans" data-speed="Slow" data-speed-rank="3" data-weeks="10" data-dli-min="5" data-light="Low–medium" data-humidity="normal" data-humidity-min="40" data-temp-min="16" data-difficulty="Easy"><td><input class="compare-check" type="checkbox" aria-label="Compare Dracaena"></td><td class="plant-name">Dracaena<span class="latin">Dracaena fragrans</span></td><td><span class="tag slow">Slow</span></td><td class="nowrap">8–12 weeks</td><td class="nowrap">5–12 mol/m²/day</td><td>Low–medium</td><td>40–60%</td><td class="nowrap">16–27°C</td><td>Top half is dry</td><td>Loose standard potting mix</td><td>Easy</td></tr>
+            <tr data-name="Fiddle leaf fig Ficus lyrata" data-speed="Moderate" data-speed-rank="2" data-weeks="8" data-dli-min="15" data-light="Bright" data-humidity="normal" data-humidity-min="40" data-temp-min="18" data-difficulty="Demanding"><td><input class="compare-check" type="checkbox" aria-label="Compare Fiddle leaf fig"></td><td class="plant-name">Fiddle leaf fig<span class="latin">Ficus lyrata</span></td><td><span class="tag moderate">Moderate</span></td><td class="nowrap">6–10 weeks</td><td class="nowrap">15–25 mol/m²/day</td><td>Bright</td><td>40–60%</td><td class="nowrap">18–27°C</td><td>Top 4–5 cm is dry</td><td>Chunky, free-draining mix</td><td>Demanding</td></tr>
+            <tr data-name="Golden barrel cactus Echinocactus grusonii" data-speed="Slow" data-speed-rank="3" data-weeks="18" data-dli-min="25" data-light="High" data-humidity="dry" data-humidity-min="20" data-temp-min="12" data-difficulty="Easy"><td><input class="compare-check" type="checkbox" aria-label="Compare Golden barrel cactus"></td><td class="plant-name">Golden barrel cactus<span class="latin">Echinocactus grusonii</span></td><td><span class="tag slow">Slow</span></td><td class="nowrap">12–24+ weeks</td><td class="nowrap">25–40 mol/m²/day</td><td>High</td><td>20–40%</td><td class="nowrap">12–30°C</td><td>Mix is fully dry</td><td>Mineral cactus mix</td><td>Easy</td></tr>
+            <tr data-name="Haworthia zebra succulent Haworthiopsis attenuata" data-speed="Slow" data-speed-rank="3" data-weeks="10" data-dli-min="12" data-light="Bright" data-humidity="dry" data-humidity-min="30" data-temp-min="15" data-difficulty="Easy"><td><input class="compare-check" type="checkbox" aria-label="Compare Haworthia"></td><td class="plant-name">Haworthia<span class="latin">Haworthiopsis attenuata</span></td><td><span class="tag slow">Slow</span></td><td class="nowrap">8–12 weeks</td><td class="nowrap">12–20 mol/m²/day</td><td>Bright</td><td>30–50%</td><td class="nowrap">15–27°C</td><td>Mix is fully dry</td><td>Gritty succulent mix</td><td>Easy</td></tr>
+            <tr data-name="Heartleaf philodendron Philodendron hederaceum" data-speed="Fast" data-speed-rank="1" data-weeks="4" data-dli-min="8" data-light="Medium" data-humidity="normal" data-humidity-min="40" data-temp-min="18" data-difficulty="Easy"><td><input class="compare-check" type="checkbox" aria-label="Compare Heartleaf philodendron"></td><td class="plant-name">Heartleaf philodendron<span class="latin">Philodendron hederaceum</span></td><td><span class="tag fast">Fast</span></td><td class="nowrap">3–6 weeks</td><td class="nowrap">8–15 mol/m²/day</td><td>Medium</td><td>40–70%</td><td class="nowrap">18–27°C</td><td>Top 3–5 cm is dry</td><td>Chunky aroid mix</td><td>Easy</td></tr>
+            <tr data-name="Jade plant Crassula ovata" data-speed="Slow" data-speed-rank="3" data-weeks="12" data-dli-min="20" data-light="High" data-humidity="dry" data-humidity-min="30" data-temp-min="15" data-difficulty="Easy"><td><input class="compare-check" type="checkbox" aria-label="Compare Jade plant"></td><td class="plant-name">Jade plant<span class="latin">Crassula ovata</span></td><td><span class="tag slow">Slow</span></td><td class="nowrap">8–16 weeks</td><td class="nowrap">20–30 mol/m²/day</td><td>High</td><td>30–50%</td><td class="nowrap">15–27°C</td><td>Mix is dry throughout</td><td>Gritty succulent mix</td><td>Easy</td></tr>
+            <tr data-name="Monstera Swiss cheese plant Monstera deliciosa" data-speed="Fast" data-speed-rank="1" data-weeks="5" data-dli-min="15" data-light="Bright" data-humidity="normal" data-humidity-min="50" data-temp-min="18" data-difficulty="Moderate"><td><input class="compare-check" type="checkbox" aria-label="Compare Monstera"></td><td class="plant-name">Monstera deliciosa<span class="latin">Monstera deliciosa</span></td><td><span class="tag fast">Fast</span></td><td class="nowrap">4–6 weeks</td><td class="nowrap">15–25 mol/m²/day</td><td>Bright</td><td>50–70%</td><td class="nowrap">18–27°C</td><td>Top 4–5 cm is dry</td><td>Chunky aroid mix</td><td>Moderate</td></tr>
+            <tr data-name="Moth orchid Phalaenopsis" data-speed="Slow" data-speed-rank="3" data-weeks="12" data-dli-min="8" data-light="Medium" data-humidity="normal" data-humidity-min="45" data-temp-min="18" data-difficulty="Moderate"><td><input class="compare-check" type="checkbox" aria-label="Compare Moth orchid"></td><td class="plant-name">Moth orchid<span class="latin">Phalaenopsis spp.</span></td><td><span class="tag slow">Slow</span></td><td class="nowrap">8–16 weeks</td><td class="nowrap">8–15 mol/m²/day</td><td>Medium</td><td>45–70%</td><td class="nowrap">18–29°C</td><td>Roots turn silvery</td><td>Coarse orchid bark</td><td>Moderate</td></tr>
+            <tr data-name="Peace lily Spathiphyllum" data-speed="Moderate" data-speed-rank="2" data-weeks="8" data-dli-min="8" data-light="Medium" data-humidity="high" data-humidity-min="50" data-temp-min="18" data-difficulty="Moderate"><td><input class="compare-check" type="checkbox" aria-label="Compare Peace lily"></td><td class="plant-name">Peace lily<span class="latin">Spathiphyllum spp.</span></td><td><span class="tag moderate">Moderate</span></td><td class="nowrap">6–10 weeks</td><td class="nowrap">8–15 mol/m²/day</td><td>Medium</td><td>50–70%</td><td class="nowrap">18–27°C</td><td>Top 2–3 cm is dry</td><td>Airy, moisture-retentive mix</td><td>Moderate</td></tr>
+            <tr data-name="Pothos devil's ivy Epipremnum aureum" data-speed="Fast" data-speed-rank="1" data-weeks="4" data-dli-min="3" data-light="Low–medium" data-humidity="normal" data-humidity-min="40" data-temp-min="18" data-difficulty="Easy"><td><input class="compare-check" type="checkbox" aria-label="Compare Pothos"></td><td class="plant-name">Pothos<span class="latin">Epipremnum aureum</span></td><td><span class="tag fast">Fast</span></td><td class="nowrap">3–5 weeks</td><td class="nowrap">3–8 mol/m²/day</td><td>Low–medium</td><td>40–70%</td><td class="nowrap">18–27°C</td><td>Top 3–5 cm is dry</td><td>Standard mix + perlite</td><td>Easy</td></tr>
+            <tr data-name="Rubber plant Ficus elastica" data-speed="Moderate" data-speed-rank="2" data-weeks="8" data-dli-min="12" data-light="Bright" data-humidity="normal" data-humidity-min="40" data-temp-min="18" data-difficulty="Easy"><td><input class="compare-check" type="checkbox" aria-label="Compare Rubber plant"></td><td class="plant-name">Rubber plant<span class="latin">Ficus elastica</span></td><td><span class="tag moderate">Moderate</span></td><td class="nowrap">6–10 weeks</td><td class="nowrap">12–20 mol/m²/day</td><td>Bright</td><td>40–60%</td><td class="nowrap">18–27°C</td><td>Top 4–5 cm is dry</td><td>Loose, free-draining mix</td><td>Easy</td></tr>
+            <tr data-name="Snake plant Sansevieria Dracaena trifasciata" data-speed="Slow" data-speed-rank="3" data-weeks="12" data-dli-min="3" data-light="Low–medium" data-humidity="dry" data-humidity-min="30" data-temp-min="15" data-difficulty="Easy"><td><input class="compare-check" type="checkbox" aria-label="Compare Snake plant"></td><td class="plant-name">Snake plant<span class="latin">Dracaena trifasciata</span></td><td><span class="tag slow">Slow</span></td><td class="nowrap">8–16+ weeks</td><td class="nowrap">3–8 mol/m²/day</td><td>Low–medium</td><td>30–50%</td><td class="nowrap">15–29°C</td><td>Mix is fully dry</td><td>Gritty, fast-draining mix</td><td>Easy</td></tr>
+            <tr data-name="Spider plant Chlorophytum comosum" data-speed="Fast" data-speed-rank="1" data-weeks="4" data-dli-min="8" data-light="Medium" data-humidity="normal" data-humidity-min="40" data-temp-min="15" data-difficulty="Easy"><td><input class="compare-check" type="checkbox" aria-label="Compare Spider plant"></td><td class="plant-name">Spider plant<span class="latin">Chlorophytum comosum</span></td><td><span class="tag fast">Fast</span></td><td class="nowrap">3–6 weeks</td><td class="nowrap">8–15 mol/m²/day</td><td>Medium</td><td>40–60%</td><td class="nowrap">15–27°C</td><td>Top 3–4 cm is dry</td><td>Standard mix + perlite</td><td>Easy</td></tr>
+            <tr data-name="Tradescantia inch plant Tradescantia zebrina" data-speed="Fast" data-speed-rank="1" data-weeks="2" data-dli-min="12" data-light="Bright" data-humidity="normal" data-humidity-min="40" data-temp-min="16" data-difficulty="Easy"><td><input class="compare-check" type="checkbox" aria-label="Compare Tradescantia"></td><td class="plant-name">Tradescantia<span class="latin">Tradescantia zebrina</span></td><td><span class="tag fast">Fast</span></td><td class="nowrap">1–3 weeks</td><td class="nowrap">12–20 mol/m²/day</td><td>Bright</td><td>40–60%</td><td class="nowrap">16–27°C</td><td>Top 2–3 cm is dry</td><td>Light, free-draining mix</td><td>Easy</td></tr>
+            <tr data-name="ZZ plant Zanzibar gem Zamioculcas zamiifolia" data-speed="Slow" data-speed-rank="3" data-weeks="12" data-dli-min="3" data-light="Low–medium" data-humidity="dry" data-humidity-min="30" data-temp-min="16" data-difficulty="Easy"><td><input class="compare-check" type="checkbox" aria-label="Compare ZZ plant"></td><td class="plant-name">ZZ plant<span class="latin">Zamioculcas zamiifolia</span></td><td><span class="tag slow">Slow</span></td><td class="nowrap">8–16+ weeks</td><td class="nowrap">3–8 mol/m²/day</td><td>Low–medium</td><td>30–50%</td><td class="nowrap">16–29°C</td><td>Mix is dry throughout</td><td>Loose mix + coarse perlite</td><td>Easy</td></tr>
+          </tbody>
+        </table>
+        <div class="empty" id="empty">No plants match those filters.</div>
+      </div>
+
+      <div class="compare-bar">
+        <span id="compareStatus">Select up to four plants to compare.</span>
+        <button class="btn" id="compareButton" type="button" disabled>Compare selected</button>
+      </div>
+      <div id="compareOutput" aria-live="polite"></div>
+    </section>
+
+    <section class="tools" aria-label="Light and troubleshooting tools">
+      <div class="panel">
+        <h2>PPFD → DLI quick calculator</h2>
+        <p class="formula">DLI = PPFD × light hours × 0.0036. Use PPFD measured at leaf level, not fixture wattage.</p>
+        <div class="calc-grid">
+          <label><span>PPFD (µmol/m²/s)</span><input id="ppfd" type="number" min="0" step="1" value="150"></label>
+          <label><span>Light hours/day</span><input id="hours" type="number" min="0" max="24" step="0.5" value="12"></label>
+        </div>
+        <div class="output" id="dliOutput"><strong>6.5 mol/m²/day</strong><br><span>Low-light tolerant range</span></div>
+      </div>
+
+      <div class="panel">
+        <h2>Growth-stall troubleshooting lookup</h2>
+        <div class="table-wrap">
+          <table class="lookup">
+            <thead><tr><th>Observed pattern</th><th>Check first</th><th>Practical response</th></tr></thead>
+            <tbody>
+              <tr><td>Long, pale stems</td><td>Light intensity and DLI</td><td>Increase measured canopy light gradually; rotate only after exposure is adequate.</td></tr>
+              <tr><td>Wet soil + wilt</td><td>Drainage and roots</td><td>Stop schedule-based watering; inspect for brown, mushy roots and blocked drainage.</td></tr>
+              <tr><td>Very fast drying</td><td>Root-bound pot</td><td>Check for circling roots; during active growth, move up only 5–7 cm in diameter.</td></tr>
+              <tr><td>Brown leaf edges</td><td>VPD, salts, water quality</td><td>Check heat + humidity together; flush accumulated salts before increasing feed.</td></tr>
+              <tr><td>Older leaves yellow first</td><td>Nitrogen and root function</td><td>Confirm adequate light and healthy roots, then feed during active growth.</td></tr>
+              <tr><td>New leaves pale, veins green</td><td>Iron availability / pH</td><td>Check medium pH and root health before applying micronutrients.</td></tr>
+              <tr><td>Winter growth stops</td><td>Seasonal DLI</td><td>Reduce watering and feeding; add a grow light only if active growth is the goal.</td></tr>
+              <tr><td>Healthy but naturally slow</td><td>Species baseline</td><td>Compare against its normal interval; do not force growth with extra water or fertiliser.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Scope:</strong> Educational estimates for established indoor plants in active growth. DLI targets are canopy-level daily totals; watering cues should be checked in the pot rather than followed by calendar.</p>
+      <p>Data compiled from and expanded on this guide: <a href="https://greenerynest.com/plant-growth-calculator/">how indoor light, roots, season and care conditions affect plant growth</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+    const table = document.querySelector('#plantTable');
+    const tbody = table.tBodies[0];
+    const rows = [...tbody.rows];
+    const controls = {
+      search: document.querySelector('#search'),
+      speed: document.querySelector('#speed'),
+      light: document.querySelector('#light'),
+      humidity: document.querySelector('#humidity'),
+      difficulty: document.querySelector('#difficulty')
+    };
+    const resultCount = document.querySelector('#resultCount');
+    const empty = document.querySelector('#empty');
+    const checks = [...document.querySelectorAll('.compare-check')];
+    const compareButton = document.querySelector('#compareButton');
+    const compareStatus = document.querySelector('#compareStatus');
+    const compareOutput = document.querySelector('#compareOutput');
+    let sortState = { key: 'name', direction: 1 };
+
+    function visibleRows() {
+      return rows.filter(row => row.hidden === false);
+    }
+
+    function filterRows() {
+      const q = controls.search.value.trim().toLowerCase();
+      let shown = 0;
+      rows.forEach(row => {
+        const humidityMatch = !controls.humidity.value || row.dataset.humidity === controls.humidity.value;
+        const matches = (!q || row.dataset.name.toLowerCase().includes(q)) &&
+          (!controls.speed.value || row.dataset.speed === controls.speed.value) &&
+          (!controls.light.value || row.dataset.light === controls.light.value) &&
+          humidityMatch &&
+          (!controls.difficulty.value || row.dataset.difficulty === controls.difficulty.value);
+        row.hidden = !matches;
+        if (matches) shown++;
+      });
+      resultCount.textContent = `${shown} plant${shown === 1 ? '' : 's'}`;
+      empty.style.display = shown ? 'none' : 'block';
+    }
+
+    Object.values(controls).forEach(control => control.addEventListener('input', filterRows));
+    document.querySelector('#reset').addEventListener('click', () => {
+      Object.values(controls).forEach(control => control.value = '');
+      filterRows();
+    });
+
+    document.querySelectorAll('[data-sort]').forEach(button => button.addEventListener('click', () => {
+      const key = button.dataset.sort;
+      sortState.direction = sortState.key === key ? sortState.direction * -1 : 1;
+      sortState.key = key;
+      const numeric = ['speedRank', 'weeks', 'dliMin', 'humidityMin', 'tempMin'].includes(key);
+      rows.sort((a, b) => {
+        const av = a.dataset[key];
+        const bv = b.dataset[key];
+        return (numeric ? Number(av) - Number(bv) : av.localeCompare(bv)) * sortState.direction;
+      }).forEach(row => tbody.appendChild(row));
+    }));
+
+    checks.forEach(check => check.addEventListener('change', () => {
+      const selected = checks.filter(item => item.checked);
+      if (selected.length > 4) {
+        check.checked = false;
+        return;
+      }
+      compareButton.disabled = selected.length < 2;
+      compareStatus.textContent = selected.length
+        ? `${selected.length} selected${selected.length === 4 ? ' (maximum)' : ' — choose at least two'}.`
+        : 'Select up to four plants to compare.';
+    }));
+
+    compareButton.addEventListener('click', () => {
+      const selectedRows = checks.filter(item => item.checked).map(item => item.closest('tr'));
+      compareOutput.innerHTML = `<div class="compare-grid">${selectedRows.map(row => {
+        const cells = row.cells;
+        return `<article class="compare-card">
+          <h3>${cells[1].innerHTML}</h3>
+          <dl>
+            <dt>Speed</dt><dd>${row.dataset.speed}</dd>
+            <dt>Interval</dt><dd>${cells[3].textContent}</dd>
+            <dt>DLI</dt><dd>${cells[4].textContent.replace(' mol/m²/day','')}</dd>
+            <dt>Humidity</dt><dd>${cells[6].textContent}</dd>
+            <dt>Temperature</dt><dd>${cells[7].textContent}</dd>
+            <dt>Difficulty</dt><dd>${row.dataset.difficulty}</dd>
+          </dl>
+        </article>`;
+      }).join('')}</div>`;
+      compareOutput.style.display = 'block';
+      compareOutput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    function updateDli() {
+      const ppfd = Math.max(0, Number(document.querySelector('#ppfd').value) || 0);
+      const hours = Math.min(24, Math.max(0, Number(document.querySelector('#hours').value) || 0));
+      const dli = ppfd * hours * 0.0036;
+      let band = 'Below common maintenance range';
+      if (dli >= 3 && dli < 8) band = 'Low-light tolerant range';
+      else if (dli >= 8 && dli < 15) band = 'Medium-light range';
+      else if (dli >= 15 && dli < 25) band = 'Bright-light tropical range';
+      else if (dli >= 25) band = 'High-light plant range';
+      document.querySelector('#dliOutput').innerHTML = `<strong>${dli.toFixed(1)} mol/m²/day</strong><br><span>${band}</span>`;
+    }
+    document.querySelector('#ppfd').addEventListener('input', updateDli);
+    document.querySelector('#hours').addEventListener('input', updateDli);
+    filterRows();
+  </script>
+</body>
+</html>
